@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './App.css';
 import UploadZone from './components/UploadZone';
 import ResultsView from './components/ResultsView';
+import LandingPage from './components/LandingPage';
 
 function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -18,12 +19,12 @@ function App() {
       let bodyData = null;
 
       if (data.type === 'text') {
-        endpoint = 'http://localhost:8000/api/analyze/text';
+        endpoint = '/api/analyze/text';
         const formData = new FormData();
         formData.append('text', data.content);
         bodyData = formData;
       } else {
-        endpoint = `http://localhost:8000/api/analyze/${data.type}`;
+        endpoint = `/api/analyze/${data.type}`;
         const formData = new FormData();
         formData.append('file', data.content);
         bodyData = formData;
@@ -54,7 +55,11 @@ function App() {
   };
 
   return (
-    <div className="app-container">
+    <>
+      {/* Cinematic Landing Hero */}
+      <LandingPage />
+
+    <div className="app-container" id="analysis-section">
       
       {/* Navigation */}
       <nav className="nav-bar">
@@ -105,6 +110,7 @@ function App() {
       </footer>
 
     </div>
+    </>
   );
 }
 
